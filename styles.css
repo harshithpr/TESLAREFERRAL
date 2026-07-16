@@ -209,9 +209,8 @@ h1 {
 
 .visual {
   position: relative;
-  display: grid;
+  display: block;
   min-height: clamp(350px, 40vw, 470px);
-  place-items: center;
   border: 1px solid var(--line);
   border-radius: 28px;
   overflow: hidden;
@@ -227,10 +226,13 @@ h1 {
 
 .visual::before {
   position: absolute;
-  inset: auto 0 0;
-  height: 42%;
+  inset: 0;
+  z-index: 1;
   content: "";
-  background: linear-gradient(180deg, transparent, rgba(139, 211, 255, 0.09));
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 42%),
+    linear-gradient(0deg, rgba(15, 17, 21, 0.62), transparent 48%);
+  pointer-events: none;
 }
 
 .visual-badge {
@@ -252,10 +254,11 @@ h1 {
 }
 
 .visual img {
-  position: relative;
-  width: min(92%, 620px);
-  height: auto;
-  filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.45));
+  display: block;
+  width: 100%;
+  height: clamp(350px, 40vw, 470px);
+  object-fit: cover;
+  object-position: 50% 29%;
 }
 
 .proof {
@@ -325,6 +328,71 @@ h1 {
   margin-bottom: 10px;
 }
 
+.info-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 14px;
+  padding-bottom: 34px;
+}
+
+.info-panel,
+.faq-panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 26px;
+}
+
+.benefit-list {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.benefit-list li::before {
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  content: "✓";
+  font-weight: 900;
+}
+
+details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+details:first-of-type {
+  margin-top: 6px;
+}
+
+details:last-child {
+  padding-bottom: 0;
+}
+
+summary {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+details p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 footer {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
@@ -340,7 +408,8 @@ footer {
 
   .hero-grid,
   .proof,
-  .details {
+  .details,
+  .info-grid {
     grid-template-columns: 1fr;
   }
 
