@@ -1,4 +1,4 @@
-const encodedReferral = "aHR0cHM6Ly90ZXNsYS5jb20vaGFyc2hpdGg5NjAyNjA=";
+const encodedReferral = "aHR0cHM6Ly93d3cudGVzbGEuY29tL3JlZmVycmFsL2hhcnNoaXRoOTYwMjYw";
 const referralUrl = atob(encodedReferral);
 
 document.querySelectorAll(".js-referral-link").forEach((link) => {
