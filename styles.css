@@ -11,6 +11,7 @@
   --cyan: #8bd3ff;
   --green: #47d18c;
   --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  --smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -29,8 +30,9 @@ body {
   margin: 0;
   color: var(--text);
   background:
-    radial-gradient(circle at 12% 12%, rgba(232, 33, 39, 0.14), transparent 28rem),
-    linear-gradient(145deg, #111317 0%, #171b20 48%, #101115 100%);
+    radial-gradient(circle at 15% 12%, rgba(232, 33, 39, 0.18), transparent 24rem),
+    radial-gradient(circle at 82% 28%, rgba(139, 211, 255, 0.13), transparent 23rem),
+    linear-gradient(145deg, #111317 0%, #171b20 52%, #0f1115 100%);
 }
 
 a {
@@ -44,10 +46,10 @@ a {
 }
 
 .hero {
-  min-height: 88vh;
+  min-height: 90vh;
   display: flex;
   flex-direction: column;
-  padding: 24px 0 40px;
+  padding: 24px 0 34px;
 }
 
 .topbar {
@@ -65,6 +67,7 @@ a {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.055);
   backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .brand {
@@ -85,6 +88,16 @@ a {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 700;
+  transition:
+    color 180ms var(--smooth),
+    background 180ms var(--smooth),
+    transform 180ms var(--smooth);
+}
+
+.top-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 .hero-grid {
@@ -92,7 +105,7 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(340px, 1.05fr);
   align-items: center;
-  gap: 44px;
+  gap: clamp(28px, 5vw, 62px);
   padding: 44px 0 18px;
 }
 
@@ -116,11 +129,12 @@ p {
 }
 
 h1 {
-  max-width: 9ch;
+  max-width: 8.8ch;
   margin-bottom: 20px;
-  font-size: clamp(4rem, 12vw, 7.7rem);
-  line-height: 0.86;
+  font-size: clamp(4.2rem, 11vw, 7.8rem);
+  line-height: 0.88;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .lede {
@@ -134,42 +148,57 @@ h1 {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .button {
   display: inline-flex;
-  min-height: 54px;
+  min-height: 58px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 0 22px;
+  border-radius: 999px;
+  padding: 0 24px;
   font: inherit;
   font-weight: 850;
   cursor: pointer;
   transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background 160ms ease;
+    transform 180ms var(--smooth),
+    border-color 180ms var(--smooth),
+    box-shadow 180ms var(--smooth),
+    background 180ms var(--smooth);
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .primary {
-  background: var(--red);
+  background: linear-gradient(135deg, #ff2930, #c91218);
   color: white;
-  box-shadow: 0 16px 32px rgba(232, 33, 39, 0.28);
+  box-shadow:
+    0 18px 42px rgba(232, 33, 39, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.primary:hover {
+  box-shadow:
+    0 24px 56px rgba(232, 33, 39, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .secondary {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.075);
   border-color: var(--line);
   color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .status {
@@ -181,15 +210,19 @@ h1 {
 .visual {
   position: relative;
   display: grid;
-  min-height: 420px;
+  min-height: clamp(350px, 40vw, 470px);
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 28px;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 44%),
+    radial-gradient(circle at 20% 20%, rgba(139, 211, 255, 0.16), transparent 16rem),
+    radial-gradient(circle at 76% 24%, rgba(232, 33, 39, 0.16), transparent 12rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 44%),
     linear-gradient(135deg, #242b32, #111317 70%);
-  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .visual::before {
@@ -198,6 +231,24 @@ h1 {
   height: 42%;
   content: "";
   background: linear-gradient(180deg, transparent, rgba(139, 211, 255, 0.09));
+}
+
+.visual-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: rgba(15, 17, 21, 0.52);
+  color: #dce4ec;
+  font-size: 0.78rem;
+  font-weight: 800;
+  backdrop-filter: blur(12px);
 }
 
 .visual img {
@@ -217,13 +268,24 @@ h1 {
 .proof article,
 .details {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 22px;
   background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .proof article {
   min-height: 172px;
   padding: 22px;
+  transition:
+    transform 180ms var(--smooth),
+    background 180ms var(--smooth),
+    border-color 180ms var(--smooth);
+}
+
+.proof article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.075);
 }
 
 .check {
@@ -289,11 +351,12 @@ footer {
 
   h1 {
     max-width: 8ch;
-    font-size: clamp(3.4rem, 18vw, 5rem);
+    font-size: clamp(3.45rem, 17vw, 5rem);
   }
 
   .visual {
-    min-height: 300px;
+    min-height: 320px;
+    border-radius: 24px;
   }
 }
 
@@ -315,6 +378,7 @@ footer {
 
   .actions {
     flex-direction: column;
+    gap: 12px;
   }
 
   .button {

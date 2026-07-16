@@ -4,6 +4,7 @@ const referralUrl = atob(encodedReferral);
 document.querySelectorAll(".js-referral-link").forEach((link) => {
   link.href = referralUrl;
   link.target = "_blank";
+  link.rel = "nofollow sponsored noopener";
 });
 
 const copyButton = document.querySelector("#copy-link");
