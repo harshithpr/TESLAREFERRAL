@@ -13,8 +13,8 @@ const copyStatus = document.querySelector("#copy-status");
 copyButton?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(referralUrl);
-    copyStatus.textContent = "Referral link copied.";
+    copyStatus.textContent = "Referral link copied. I may earn rewards from eligible purchases.";
   } catch {
-    copyStatus.textContent = "Copy failed. Use the Claim Tesla referral button instead.";
+    copyStatus.textContent = "Copy failed. Use the Check Tesla referral button. I may earn rewards from eligible purchases.";
   }
 });
